@@ -1,6 +1,6 @@
 # `CustomObjectConfig` Class
 
-#### The `CustomObjectConfig` class is how you register new custom objects and is the main interface for changing high-level properties of your objects without writing a new class. The goal for this class is to enable developers to easily create any basic object that isn't a complex trigger or anything not seen in the vanilla game, without interacting with any real object code.
+**The `CustomObjectConfig` class is how you register new custom objects and is the main interface for changing high-level properties of your objects without writing a new class. The goal for this class is to enable developers to easily create any basic object that isn't a complex trigger or anything not seen in the vanilla game, without interacting with any real object code.**
 
 ***
 
@@ -32,15 +32,18 @@ One important thing to keep in mind is the object IDs of your objects. This API 
 
 Another thing to keep in mind is that if you change the order in which your object is registered or if you remove a registered object, your object IDs will change too, meaning that any level already using your custom objects will break! There are several workarounds provided by the API, but a general rule of thumb is to NEVER mess with your object IDs unless you know what you are doing and are aware of the consequences.
 
+### Removing Registered Objects
 To safely remove a registered object, replace the call to `CustomObjectsAPI::registerCustomObject` and replace it with `CustomObjectsAPI::addIDPadding`. This function simply adds a single object ID of padding to your objects, ensuring that any subsequent registered objects will not have their IDs changed.
 
+### Changing Editor Tab Order
 Your custom objects are sorted in the custom editor tab based on the order in which they were registered. If you want to change the order of your objects in the editor tab without switching any object IDs, use the `setEditorTabPriority` function in the config of the object that you want to change:
 
 ```cpp
-// This object will appearin the editor tab BEFORE other objects with a higher priority value
+// This object will appearin the editor tab BEFORE other objects with a higher priority value, default priority is 0
 CustomObjectsAPI::registerCustomObject("my_custom_object.png"_spr).setEditorTabPriority(-10);
 ```
 
+### Object ID Collisions
 Lastly, if by some miracle of unluckiness there is a known collision between your mod's object IDs and another mod's objects, you have a limited ability to offset your mod's "starting ID" so that it doesn't overlap with another mod.
 
 ```cpp
